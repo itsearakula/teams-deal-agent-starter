@@ -1,0 +1,38 @@
+services:
+  teams-deal-agent:
+    build: .
+    ports:
+      - "3978:3978"
+    environment:
+      LLM_MODE: ${LLM_MODE:-gateway}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://gateway:8080/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:14b}
+      GATEWAY_APPROVALS_ENABLED: ${GATEWAY_APPROVALS_ENABLED:-true}
+      PLG_ADMIN_KEY: ${PLG_ADMIN_KEY:-}
+      MICROSOFT_APP_ID: ${MICROSOFT_APP_ID:-}
+      MICROSOFT_APP_PASSWORD: ${MICROSOFT_APP_PASSWORD:-}
+      MICROSOFT_APP_TENANT_ID: ${MICROSOFT_APP_TENANT_ID:-}
+      AUDIT_DB_PATH: /data/deal_agent.db
+      OUTBOX_DIR: /data/outbox
+    volumes:
+      - deal-agent-data:/data
+    networks:
+      - deal-internal
+
+  # Point teams-deal-agent at private-llm-gateway on the same internal network
+  # (https://github.com/itsearakula/private-llm-gateway) so confidential data-room
+  # files never leave your VPC.
+  # private-llm-gateway:
+  #   image: ghcr.io/itsearakula/private-llm-gateway:latest
+  #   ports:
+  #     - "8080:8080"
+  #   networks:
+  #     - deal-internal
+
+volumes:
+  deal-agent-data:
+
+networks:
+  deal-internal:
+    driver: bridge

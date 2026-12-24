@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teams-deal-agent-starter"
+version = "0.1.0"
+description = "Starter kit for a Microsoft Teams deal diligence agent running on open models via private-llm-gateway and dataroom-redflags, with Adaptive Card approval gates."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Srinal Earakula" }]
+keywords = [
+  "microsoft-teams",
+  "m365-agents-sdk",
+  "adaptive-cards",
+  "due-diligence",
+  "open-models",
+  "human-in-the-loop",
+  "ai-agents",
+]
+dependencies = [
+  "microsoft-agents-hosting-core>=1.11.0",
+  "microsoft-agents-hosting-aiohttp>=1.11.0",
+  "microsoft-agents-activity>=1.11.0",
+  "aiohttp>=3.10.0",
+  "httpx>=0.27.0",
+  "python-dotenv>=1.0.0",
+  "dataroom-redflags @ git+https://github.com/itsearakula/dataroom-redflags.git",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.24.0",
+  "pillow>=10.0.0",
+]
+
+[project.scripts]
+teams-deal-agent = "teams_deal_agent.server:main"
+teams-deal-agent-harness = "teams_deal_agent.harness:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

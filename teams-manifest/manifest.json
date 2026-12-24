@@ -1,0 +1,58 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "0.1.0",
+  "id": "{{TEAMS_APP_GUID}}",
+  "developer": {
+    "name": "Deal Engineering",
+    "websiteUrl": "https://github.com/itsearakula/teams-deal-agent-starter",
+    "privacyUrl": "https://github.com/itsearakula/teams-deal-agent-starter/blob/main/README.md",
+    "termsOfUseUrl": "https://github.com/itsearakula/teams-deal-agent-starter/blob/main/LICENSE"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Deal Diligence Agent",
+    "full": "Deal Diligence Agent (Open-Model Starter)"
+  },
+  "description": {
+    "short": "Run citation-verified data-room red-flag scans in Teams with human approval cards.",
+    "full": "Starter kit for a Microsoft Teams deal diligence agent powered by open models via private-llm-gateway and dataroom-redflags. Acknowledges instantly, posts live progress, and requires explicit Adaptive Card approval before anything leaves the system."
+  },
+  "accentColor": "#1B4B72",
+  "bots": [
+    {
+      "botId": "{{MICROSOFT_APP_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupChat"],
+          "commands": [
+            {
+              "title": "/diligence",
+              "description": "Scan a data room with dataroom-redflags and open an approval card"
+            },
+            {
+              "title": "/status",
+              "description": "Check progress of a background diligence job"
+            },
+            {
+              "title": "/audit",
+              "description": "View the immutable approval audit trail for a decision"
+            },
+            {
+              "title": "/help",
+              "description": "List available commands"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["{{BOT_DOMAIN}}"]
+}
